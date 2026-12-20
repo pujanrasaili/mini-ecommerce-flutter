@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../services/auth_api.dart';
 import '../services/session_service.dart';
+import '../utils/auth_validators.dart';
 
 class RegisterScreen extends StatefulWidget {
   final SessionService service;
@@ -81,8 +82,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       prefixIcon: Icon(Icons.badge_outlined),
                       border: OutlineInputBorder(),
                     ),
-                    validator: (v) =>
-                        (v == null || v.trim().isEmpty) ? 'Enter name' : null,
+                    validator: AuthValidators.name,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -93,11 +93,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       prefixIcon: Icon(Icons.email_outlined),
                       border: OutlineInputBorder(),
                     ),
-                    validator: (v) {
-                      if (v == null || v.trim().isEmpty) return 'Enter email';
-                      if (!v.contains('@')) return 'Enter a valid email';
-                      return null;
-                    },
+                    validator: AuthValidators.email,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -105,6 +101,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     obscureText: _obscure,
                     decoration: InputDecoration(
                       labelText: 'Password',
+                      helperText: r'8+ characters, uppercase, lowercase, number and @$!%*?&',
+                      helperMaxLines: 3,
+                      errorMaxLines: 3,
                       prefixIcon: const Icon(Icons.lock_outline),
                       border: const OutlineInputBorder(),
                       suffixIcon: IconButton(
@@ -114,11 +113,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         onPressed: () => setState(() => _obscure = !_obscure),
                       ),
                     ),
-                    validator: (v) {
-                      if (v == null || v.isEmpty) return 'Enter password';
-                      if (v.length < 8) return 'Password must be 8+ characters';
-                      return null;
-                    },
+                    validator: AuthValidators.registrationPassword,
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -129,9 +124,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       prefixIcon: Icon(Icons.lock_outline),
                       border: OutlineInputBorder(),
                     ),
-                    validator: (v) => v != _passwordController.text
-                        ? 'Passwords do not match'
-                        : null,
+                    validator: (v) => AuthValidators.confirmPassword(
+                      v,
+                      _passwordController.text,
+                    ),
                   ),
                   const SizedBox(height: 24),
                   FilledButton(

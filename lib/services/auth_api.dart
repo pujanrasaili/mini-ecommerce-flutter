@@ -173,7 +173,7 @@ String _errorMessage(Map<String, dynamic> response) {
     }
 
     if (messages.isNotEmpty) {
-      return messages.take(3).join('\\n');
+      return messages.take(3).join('\n');
     }
   }
 

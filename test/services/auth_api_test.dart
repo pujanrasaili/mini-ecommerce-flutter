@@ -175,4 +175,96 @@ void main() {
       ),
     );
   });
+
+  test('registration sends explicit UTF-8 JSON', () async {
+    final api = createApi((request) async {
+      final contentType = request.headers.entries
+          .firstWhere((entry) => entry.key.toLowerCase() == 'content-type')
+          .value;
+
+      expect(contentType, 'application/json; charset=utf-8');
+
+      final body = jsonDecode(utf8.decode(request.bodyBytes));
+
+      expect(body['name'], 'D\u00e9mo User');
+
+      return http.Response.bytes(
+        utf8.encode(
+          jsonEncode({
+            'success': true,
+            'data': {
+              'user': {'name': 'D\u00e9mo User'},
+            },
+          }),
+        ),
+        201,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+
+    final result = await api.register(
+      name: 'D\u00e9mo User',
+      email: 'demo@example.com',
+      password: 'Example123!',
+    );
+
+    expect(result['user']['name'], 'D\u00e9mo User');
+  });
+
+  test('multiple validation errors use actual line breaks', () async {
+    final api = createApi((request) async {
+      return http.Response(
+        jsonEncode({
+          'success': false,
+          'message': 'Validation failed',
+          'errors': [
+            {'field': 'email', 'message': 'Invalid email'},
+            {'field': 'password', 'message': 'Invalid password'},
+          ],
+        }),
+        400,
+      );
+    });
+
+    await expectLater(
+      api.register(name: 'Demo', email: 'invalid', password: 'wrong'),
+      throwsA(
+        isA<AuthApiException>()
+            .having((e) => e.statusCode, 'status', 400)
+            .having(
+              (e) => e.message,
+              'message',
+              'email: Invalid email\npassword: Invalid password',
+            ),
+      ),
+    );
+  });
+
+  test('malformed validation errors fall back to server message', () async {
+    final api = createApi((request) async {
+      return http.Response(
+        jsonEncode({
+          'success': false,
+          'message': 'Validation failed',
+          'errors': [
+            null,
+            {'field': 123},
+            'invalid',
+          ],
+        }),
+        400,
+      );
+    });
+
+    await expectLater(
+      api.login(email: 'invalid', password: 'wrong'),
+      throwsA(
+        isA<AuthApiException>().having(
+          (e) => e.message,
+          'message',
+          'Validation failed',
+        ),
+      ),
+    );
+  });
 }
