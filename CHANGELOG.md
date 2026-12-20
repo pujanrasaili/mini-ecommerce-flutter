@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 - Unreleased
+## 1.1.0 - 2026-12-21
 
 ### Added
 
@@ -24,7 +24,7 @@
 
 - 79 passing automated tests on the local Windows environment.
 - Zero strict Flutter analyzer issues.
-- Remote CI and final Android manual verification remain pending.
+- Cross-platform CI passed on Windows and Linux. Final Android manual verification remains pending.
 
 ## 1.0.0
 

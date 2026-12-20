@@ -1,8 +1,10 @@
 # MyShop
 
+[![Flutter CI](https://github.com/pujanrasaili/mini-ecommerce-flutter/actions/workflows/flutter-ci.yml/badge.svg?branch=main)](https://github.com/pujanrasaili/mini-ecommerce-flutter/actions)
+
 MyShop is a Flutter shopping application featuring backend authentication, product browsing, search, shopping cart management and shared product favourites.
 
-Originally developed as a mobile application development coursework project, it has been extended with backend integration, automated testing and improved application architecture.
+Originally developed as a Flutter classroom practical, it has been extended into a portfolio project with backend authentication, shopping state management and automated testing. The original implementation is preserved under the coursework-baseline tag.
 
 ## Features
 
@@ -103,7 +105,6 @@ Clone the repository:
 
     git clone https://github.com/pujanrasaili/mini-ecommerce-flutter.git
     cd mini-ecommerce-flutter
-    git switch portfolio-improvements
 
 Install the locked dependencies:
 
@@ -144,7 +145,7 @@ The current implementation has 79 passing automated tests covering:
 - Cart and favourites widget interactions.
 - Authentication input validation.
 
-GitHub Actions is configured to execute strict analysis and tests on Windows and Linux. Remote workflow verification is pending.
+GitHub Actions is configured to execute strict analysis and tests on Windows and Linux. The workflow has passed on both Windows and Linux.
 
 ## Screenshots
 
