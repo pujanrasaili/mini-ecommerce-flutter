@@ -18,6 +18,7 @@ final List<Category> allCategories = [
 final List<Product> allProducts = [
   // Electronics
   Product(
+    id: 'headphones',
     name: 'Wireless Headphones',
     icon: Icons.headphones,
     category: 'Electronics',
@@ -25,21 +26,21 @@ final List<Product> allProducts = [
     price: 3500,
     rating: 4.5,
     discount: 20,
-    description:
-        'Wireless headphones with high-quality sound, deep bass and up to 30 hours of battery life.',
+    description: 'Wireless headphones with high-quality sound, deep bass and up to 30 hours of battery life.',
   ),
   Product(
+    id: 'smartwatch',
     name: 'Smart Watch',
     icon: Icons.watch,
     category: 'Electronics',
     image: img('smartwatch'),
     price: 5200,
     rating: 4.3,
-    description:
-        'Track your steps, heart rate and sleep. Receive phone notifications on your wrist.',
+    description: 'Track your steps, heart rate and sleep. Receive phone notifications on your wrist.',
   ),
   // Fashion
   Product(
+    id: 'tshirt',
     name: 'Cotton T-Shirt',
     icon: Icons.checkroom,
     category: 'Fashion',
@@ -47,21 +48,21 @@ final List<Product> allProducts = [
     price: 1200,
     rating: 4.1,
     discount: 10,
-    description:
-        'Soft and comfortable cotton t-shirt for daily wear. Available in many sizes.',
+    description: 'Soft and comfortable cotton t-shirt for daily wear. Available in many sizes.',
   ),
   Product(
+    id: 'denim_jacket',
     name: 'Denim Jacket',
     icon: Icons.dry_cleaning,
     category: 'Fashion',
     image: img('denim,jacket'),
     price: 3800,
     rating: 4.4,
-    description:
-        'Classic blue denim jacket with a modern fit. Goes well with any outfit.',
+    description: 'Classic blue denim jacket with a modern fit. Goes well with any outfit.',
   ),
   // Shoes
   Product(
+    id: 'sneakers',
     name: 'Running Sneakers',
     icon: Icons.directions_run,
     category: 'Shoes',
@@ -69,31 +70,31 @@ final List<Product> allProducts = [
     price: 4500,
     rating: 4.6,
     discount: 15,
-    description:
-        'Lightweight sneakers with a cushioned sole, made for running and daily use.',
+    description: 'Lightweight sneakers with a cushioned sole, made for running and daily use.',
   ),
   Product(
+    id: 'boots',
     name: 'Leather Boots',
     icon: Icons.hiking,
     category: 'Shoes',
     image: img('boots'),
     price: 6200,
     rating: 4.2,
-    description:
-        'Strong leather boots that keep your feet warm and protected in any weather.',
+    description: 'Strong leather boots that keep your feet warm and protected in any weather.',
   ),
   // Beauty
   Product(
+    id: 'skincare',
     name: 'Face Cream',
     icon: Icons.spa,
     category: 'Beauty',
     image: img('skincare'),
     price: 950,
     rating: 4.0,
-    description:
-        'Moisturizing face cream with natural ingredients for soft and fresh skin.',
+    description: 'Moisturizing face cream with natural ingredients for soft and fresh skin.',
   ),
   Product(
+    id: 'lipstick',
     name: 'Lipstick Set',
     icon: Icons.brush,
     category: 'Beauty',
@@ -101,11 +102,11 @@ final List<Product> allProducts = [
     price: 1500,
     rating: 4.3,
     discount: 25,
-    description:
-        'Set of 4 long-lasting lipsticks in different shades with a smooth finish.',
+    description: 'Set of 4 long-lasting lipsticks in different shades with a smooth finish.',
   ),
   // Accessories
   Product(
+    id: 'sunglasses',
     name: 'Sunglasses',
     icon: Icons.wb_sunny,
     category: 'Accessories',
@@ -116,17 +117,18 @@ final List<Product> allProducts = [
         'Stylish sunglasses with UV protection lenses and a light frame.',
   ),
   Product(
+    id: 'backpack',
     name: 'Travel Backpack',
     icon: Icons.backpack,
     category: 'Accessories',
     image: img('backpack'),
     price: 3200,
     rating: 4.5,
-    description:
-        'Spacious water-resistant backpack with a laptop pocket and padded straps.',
+    description: 'Spacious water-resistant backpack with a laptop pocket and padded straps.',
   ),
   // Home
   Product(
+    id: 'table_lamp',
     name: 'Table Lamp',
     icon: Icons.lightbulb,
     category: 'Home',
@@ -137,6 +139,7 @@ final List<Product> allProducts = [
         'Modern table lamp with warm light, perfect for your study or bedroom.',
   ),
   Product(
+    id: 'mug',
     name: 'Ceramic Mug Set',
     icon: Icons.coffee,
     category: 'Home',

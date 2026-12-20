@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 class Product {
+  final String id;
   final String name;
   final String category;
   final String image;
@@ -11,6 +12,7 @@ class Product {
   final IconData icon; // shown if the photo cannot load
 
   Product({
+    required this.id,
     required this.name,
     required this.category,
     required this.image,
