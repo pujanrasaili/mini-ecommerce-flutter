@@ -33,6 +33,7 @@ class _HomePageState extends State<HomePage> {
   // get the saved user so we can say hello
   Future<void> loadUser() async {
     final username = await auth.currentUser();
+    if (!mounted) return;
     if (username == null) {
       goToLogin();
       return;
@@ -105,7 +106,7 @@ class _HomePageState extends State<HomePage> {
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
           ),
-          if (action != null) action,
+          ?action,
         ],
       ),
     );
@@ -303,9 +304,7 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
             searchBar(),
-            Expanded(
-              child: query.isEmpty ? homeContent() : resultsView(),
-            ),
+            Expanded(child: query.isEmpty ? homeContent() : resultsView()),
           ],
         ),
       ),
