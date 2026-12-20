@@ -1,19 +1,31 @@
 import 'package:flutter/material.dart';
 
+import '../services/cart_service.dart';
+import '../widgets/cart_button.dart';
+
 import '../models/product.dart';
 import '../widgets/product_image.dart';
 
 class ProductDetailsPage extends StatelessWidget {
   final Product product;
 
-  const ProductDetailsPage({super.key, required this.product});
+  final CartService cart;
+
+  const ProductDetailsPage({
+    super.key,
+    required this.product,
+    required this.cart,
+  });
 
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(product.name)),
+      appBar: AppBar(
+        title: Text(product.name),
+        actions: [CartButton(cart: cart)],
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -108,6 +120,8 @@ class ProductDetailsPage extends StatelessWidget {
                       height: 52,
                       child: ElevatedButton.icon(
                         onPressed: () {
+                          cart.add(product);
+                          ScaffoldMessenger.of(context).hideCurrentSnackBar();
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text('Product added to cart'),

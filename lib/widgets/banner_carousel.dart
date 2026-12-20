@@ -1,6 +1,8 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
+import '../services/cart_service.dart';
+
 import '../screens/category_page.dart';
 import '../theme/app_colors.dart';
 import 'product_image.dart';
@@ -20,7 +22,9 @@ class BannerItem {
 }
 
 class BannerCarousel extends StatefulWidget {
-  const BannerCarousel({super.key});
+  final CartService cart;
+
+  const BannerCarousel({super.key, required this.cart});
 
   @override
   State<BannerCarousel> createState() => _BannerCarouselState();
@@ -33,19 +37,19 @@ class _BannerCarouselState extends State<BannerCarousel> {
     BannerItem(
       title: 'Electronics Discount',
       subtitle: 'Up to 20% off on gadgets',
-      image: 'assets/images/banner1.png',   // Electronics Discount
+      image: 'assets/images/banner1.png', // Electronics Discount
       category: 'Electronics',
     ),
     BannerItem(
       title: 'New Arrivals',
       subtitle: 'Fresh styles for this season',
-      image: 'assets/images/banner2.png',   // New Arrivals
+      image: 'assets/images/banner2.png', // New Arrivals
       category: 'Fashion',
     ),
     BannerItem(
       title: 'Summer Sale',
       subtitle: 'Best deals on shoes',
-      image: 'assets/images/banner3.png',   // Summer Sale
+      image: 'assets/images/banner3.png', // Summer Sale
       category: 'Shoes',
     ),
   ];
@@ -72,8 +76,10 @@ class _BannerCarouselState extends State<BannerCarousel> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        CategoryPage(categoryName: banner.category),
+                    builder: (context) => CategoryPage(
+                      categoryName: banner.category,
+                      cart: widget.cart,
+                    ),
                   ),
                 );
               },

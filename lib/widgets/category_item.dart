@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../services/cart_service.dart';
+
 import '../models/category.dart';
 import '../screens/category_page.dart';
 import '../theme/app_colors.dart';
@@ -7,7 +9,9 @@ import '../theme/app_colors.dart';
 class CategoryItem extends StatelessWidget {
   final Category category;
 
-  const CategoryItem({super.key, required this.category});
+  final CartService cart;
+
+  const CategoryItem({super.key, required this.category, required this.cart});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +22,8 @@ class CategoryItem extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) => CategoryPage(categoryName: category.name),
+            builder: (context) =>
+                CategoryPage(categoryName: category.name, cart: cart),
           ),
         );
       },

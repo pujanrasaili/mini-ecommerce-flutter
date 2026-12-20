@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../services/cart_service.dart';
+
 import '../models/product.dart';
 import '../screens/product_details_page.dart';
 import '../theme/app_colors.dart';
@@ -9,7 +11,9 @@ import 'product_image.dart';
 class ProductCard extends StatefulWidget {
   final Product product;
 
-  const ProductCard({super.key, required this.product});
+  final CartService cart;
+
+  const ProductCard({super.key, required this.product, required this.cart});
 
   @override
   State<ProductCard> createState() => _ProductCardState();
@@ -22,7 +26,8 @@ class _ProductCardState extends State<ProductCard> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => ProductDetailsPage(product: widget.product),
+        builder: (context) =>
+            ProductDetailsPage(product: widget.product, cart: widget.cart),
       ),
     );
   }

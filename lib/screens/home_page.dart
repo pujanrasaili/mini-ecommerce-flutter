@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../services/cart_service.dart';
+import '../widgets/cart_button.dart';
+
 import '../data/product_data.dart';
 import '../models/product.dart';
 import '../services/session_service.dart';
@@ -26,6 +29,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final _cart = CartService();
   final searchController = TextEditingController();
   final searchFocus = FocusNode();
   String query = '';
@@ -71,6 +75,7 @@ class _HomePageState extends State<HomePage> {
         );
       }
 
+      _cart.clear();
       widget.onLoggedOut();
     } catch (_) {
       if (!mounted) return;
@@ -87,6 +92,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void dispose() {
+    _cart.dispose();
     searchController.dispose();
     searchFocus.dispose();
     super.dispose();
@@ -169,7 +175,7 @@ class _HomePageState extends State<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 8),
-          const BannerCarousel(),
+          BannerCarousel(cart: _cart),
 
           // categories
           sectionTitle('Shop by Category'),
@@ -178,7 +184,9 @@ class _HomePageState extends State<HomePage> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
               children: allCategories
-                  .map((category) => CategoryItem(category: category))
+                  .map(
+                    (category) => CategoryItem(category: category, cart: _cart),
+                  )
                   .toList(),
             ),
           ),
@@ -192,7 +200,7 @@ class _HomePageState extends State<HomePage> {
                   context,
                   MaterialPageRoute(
                     builder: (context) =>
-                        const CategoryPage(categoryName: 'All Products'),
+                        CategoryPage(categoryName: 'All Products', cart: _cart),
                   ),
                 );
               },
@@ -210,7 +218,10 @@ class _HomePageState extends State<HomePage> {
                   padding: const EdgeInsets.only(right: 12, top: 4, bottom: 8),
                   child: SizedBox(
                     width: 170,
-                    child: ProductCard(product: popularProducts[index]),
+                    child: ProductCard(
+                      product: popularProducts[index],
+                      cart: _cart,
+                    ),
                   ),
                 );
               },
@@ -244,13 +255,17 @@ class _HomePageState extends State<HomePage> {
         childAspectRatio: 0.62,
       ),
       itemBuilder: (context, index) {
-        return ProductCard(product: results[index]);
+        return ProductCard(product: results[index], cart: _cart);
       },
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_loggingOut) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -279,14 +294,7 @@ class _HomePageState extends State<HomePage> {
             icon: const Icon(Icons.search),
             onPressed: () => searchFocus.requestFocus(),
           ),
-          IconButton(
-            icon: const Icon(Icons.shopping_cart_outlined),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Your cart is empty')),
-              );
-            },
-          ),
+          CartButton(cart: _cart),
           IconButton(
             tooltip: 'Logout',
             icon: const Icon(Icons.logout),
