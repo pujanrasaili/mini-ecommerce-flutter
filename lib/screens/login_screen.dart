@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 
-import '../services/auth_service.dart';
-import 'home_page.dart';
+import '../services/auth_api.dart';
+import '../services/session_service.dart';
 import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final SessionService service;
+  final VoidCallback onAuthenticated;
+
+  const LoginScreen({
+    super.key,
+    required this.service,
+    required this.onAuthenticated,
+  });
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -13,44 +20,45 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _usernameController = TextEditingController();
+  final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _auth = AuthService();
   bool _obscure = true;
   bool _loading = false;
 
   @override
   void dispose() {
-    _usernameController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
   Future<void> _login() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (_loading || !_formKey.currentState!.validate()) return;
+
     setState(() => _loading = true);
 
-    final error = await _auth.login(
-      username: _usernameController.text.trim(),
-      password: _passwordController.text,
-    );
-
-    if (!mounted) return;
-    setState(() => _loading = false);
-
-    if (error != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error), backgroundColor: Colors.red),
+    try {
+      await widget.service.login(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
       );
-      return;
-    }
 
-    // remove all old screens so back button cannot return to login
-    Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(builder: (_) => const HomePage()),
-      (route) => false,
-    );
+      if (!mounted) return;
+      widget.onAuthenticated();
+    } on AuthApiException catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
+    } catch (_) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Unable to complete login')));
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override
@@ -63,6 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: const EdgeInsets.all(24),
             child: Form(
               key: _formKey,
+              canPop: !_loading,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -79,15 +88,16 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 32),
                   TextFormField(
-                    controller: _usernameController,
+                    controller: _emailController,
+                    keyboardType: TextInputType.emailAddress,
                     decoration: const InputDecoration(
-                      labelText: 'Username',
+                      labelText: 'Email',
                       prefixIcon: Icon(Icons.person_outline),
                       border: OutlineInputBorder(),
                     ),
                     validator: (v) {
                       if (v == null || v.trim().isEmpty) {
-                        return 'Enter username';
+                        return 'Enter email';
                       }
                       return null;
                     },
@@ -134,14 +144,22 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       const Text("Don't have an account?"),
                       TextButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const RegisterScreen(),
-                            ),
-                          );
-                        },
+                        onPressed: _loading
+                            ? null
+                            : () async {
+                                final registered = await Navigator.push<bool>(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        RegisterScreen(service: widget.service),
+                                  ),
+                                );
+
+                                if (!mounted) return;
+                                if (registered == true) {
+                                  widget.onAuthenticated();
+                                }
+                              },
                         child: const Text('Register'),
                       ),
                     ],

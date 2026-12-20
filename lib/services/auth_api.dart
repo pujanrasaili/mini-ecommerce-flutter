@@ -93,8 +93,8 @@ class AuthApi {
     request.headers['Accept'] = 'application/json';
 
     if (body != null) {
-      request.headers['Content-Type'] = 'application/json';
-      request.body = jsonEncode(body);
+      request.bodyBytes = utf8.encode(jsonEncode(body));
+      request.headers['Content-Type'] = 'application/json; charset=utf-8';
     }
 
     if (accessToken != null) {
@@ -136,9 +136,7 @@ class AuthApi {
         response.statusCode >= 300 ||
         decoded['success'] != true) {
       throw AuthApiException(
-        decoded['message'] is String
-            ? decoded['message'] as String
-            : 'Request failed',
+        _errorMessage(decoded),
         statusCode: response.statusCode,
       );
     }
@@ -158,4 +156,28 @@ class AuthApi {
 
     return data;
   }
+}
+
+String _errorMessage(Map<String, dynamic> response) {
+  final errors = response['errors'];
+
+  if (errors is List) {
+    final messages = <String>[];
+
+    for (final error in errors) {
+      if (error is Map &&
+          error['field'] is String &&
+          error['message'] is String) {
+        messages.add('${error['field']}: ${error['message']}');
+      }
+    }
+
+    if (messages.isNotEmpty) {
+      return messages.take(3).join('\\n');
+    }
+  }
+
+  final message = response['message'];
+
+  return message is String && message.isNotEmpty ? message : 'Request failed';
 }

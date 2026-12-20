@@ -1,21 +1,37 @@
 import 'package:flutter/material.dart';
 
-import 'screens/home_page.dart';
-import 'screens/login_screen.dart';
-import 'services/auth_service.dart';
+import 'package:http/http.dart' as http;
+
+import 'config/api_config.dart';
+import 'screens/auth_gate.dart';
+import 'services/auth_api.dart';
+import 'services/secure_session_store.dart';
+import 'services/session_service.dart';
 import 'theme/app_colors.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  // check if a user is already saved in SharedPreferences
-  final username = await AuthService().currentUser();
-  runApp(MyShopApp(isLoggedIn: username != null));
+
+  SessionService? service;
+
+  try {
+    final baseUrl = ApiConfig.fromEnvironment();
+
+    service = SessionService(
+      api: AuthApi(baseUrl: baseUrl, client: http.Client()),
+      store: SecureSessionStore(),
+    );
+  } on FormatException {
+    // The UI reports missing or invalid configuration.
+  }
+
+  runApp(MyShopApp(sessionService: service));
 }
 
 class MyShopApp extends StatelessWidget {
-  const MyShopApp({super.key, required this.isLoggedIn});
+  const MyShopApp({super.key, this.sessionService});
 
-  final bool isLoggedIn;
+  final SessionService? sessionService;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +71,13 @@ class MyShopApp extends StatelessWidget {
           behavior: SnackBarBehavior.floating,
         ),
       ),
-      home: isLoggedIn ? const HomePage() : const LoginScreen(),
+      home: sessionService == null
+          ? const Scaffold(
+              body: Center(
+                child: Text('Configure API_BASE_URL to connect MyShop.'),
+              ),
+            )
+          : AuthGate(service: sessionService!),
     );
   }
 }
