@@ -1,20 +1,24 @@
 import 'package:flutter/material.dart';
 
 import '../services/cart_service.dart';
+import '../services/favourites_service.dart';
 import '../widgets/cart_button.dart';
 
 import '../models/product.dart';
 import '../widgets/product_image.dart';
+import '../widgets/favourite_button.dart';
 
 class ProductDetailsPage extends StatelessWidget {
   final Product product;
 
   final CartService cart;
+  final FavouritesService favourites;
 
   const ProductDetailsPage({
     super.key,
     required this.product,
     required this.cart,
+    required this.favourites,
   });
 
   @override
@@ -24,7 +28,10 @@ class ProductDetailsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(product.name),
-        actions: [CartButton(cart: cart)],
+        actions: [
+          FavouriteButton(product: product, favourites: favourites),
+          CartButton(cart: cart),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(

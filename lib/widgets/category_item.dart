@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/cart_service.dart';
+import '../services/favourites_service.dart';
 
 import '../models/category.dart';
 import '../screens/category_page.dart';
@@ -10,8 +11,14 @@ class CategoryItem extends StatelessWidget {
   final Category category;
 
   final CartService cart;
+  final FavouritesService favourites;
 
-  const CategoryItem({super.key, required this.category, required this.cart});
+  const CategoryItem({
+    super.key,
+    required this.category,
+    required this.cart,
+    required this.favourites,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,8 +29,11 @@ class CategoryItem extends StatelessWidget {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (context) =>
-                CategoryPage(categoryName: category.name, cart: cart),
+            builder: (context) => CategoryPage(
+              categoryName: category.name,
+              cart: cart,
+              favourites: favourites,
+            ),
           ),
         );
       },

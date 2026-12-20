@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 
 import '../services/cart_service.dart';
+import '../services/favourites_service.dart';
 
 import '../screens/category_page.dart';
 import '../theme/app_colors.dart';
@@ -23,8 +24,13 @@ class BannerItem {
 
 class BannerCarousel extends StatefulWidget {
   final CartService cart;
+  final FavouritesService favourites;
 
-  const BannerCarousel({super.key, required this.cart});
+  const BannerCarousel({
+    super.key,
+    required this.cart,
+    required this.favourites,
+  });
 
   @override
   State<BannerCarousel> createState() => _BannerCarouselState();
@@ -79,6 +85,7 @@ class _BannerCarouselState extends State<BannerCarousel> {
                     builder: (context) => CategoryPage(
                       categoryName: banner.category,
                       cart: widget.cart,
+                      favourites: widget.favourites,
                     ),
                   ),
                 );

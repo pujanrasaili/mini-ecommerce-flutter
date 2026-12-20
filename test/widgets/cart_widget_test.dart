@@ -5,16 +5,20 @@ import 'package:mini_ecommerce_flutter/screens/cart_page.dart';
 import 'package:mini_ecommerce_flutter/screens/category_page.dart';
 import 'package:mini_ecommerce_flutter/screens/product_details_page.dart';
 import 'package:mini_ecommerce_flutter/services/cart_service.dart';
+import 'package:mini_ecommerce_flutter/services/favourites_service.dart';
 
 void main() {
   late CartService cart;
+  late FavouritesService favourites;
 
   setUp(() {
     cart = CartService();
+    favourites = FavouritesService();
   });
 
   tearDown(() {
     cart.dispose();
+    favourites.dispose();
   });
 
   Future<void> showScreen(WidgetTester tester, Widget screen) async {
@@ -72,7 +76,11 @@ void main() {
   ) async {
     await showScreen(
       tester,
-      ProductDetailsPage(product: allProducts.first, cart: cart),
+      ProductDetailsPage(
+        product: allProducts.first,
+        cart: cart,
+        favourites: favourites,
+      ),
     );
 
     expect(find.byTooltip('Cart (0)'), findsOneWidget);
@@ -95,7 +103,11 @@ void main() {
   testWidgets('category navigation shares the same cart', (tester) async {
     await showScreen(
       tester,
-      CategoryPage(categoryName: 'Electronics', cart: cart),
+      CategoryPage(
+        categoryName: 'Electronics',
+        cart: cart,
+        favourites: favourites,
+      ),
     );
 
     await tester.tap(find.text('View Details').first);

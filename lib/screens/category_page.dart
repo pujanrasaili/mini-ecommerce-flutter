@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/cart_service.dart';
+import '../services/favourites_service.dart';
 import '../widgets/cart_button.dart';
 
 import '../data/product_data.dart';
@@ -10,11 +11,13 @@ class CategoryPage extends StatelessWidget {
   final String categoryName;
 
   final CartService cart;
+  final FavouritesService favourites;
 
   const CategoryPage({
     super.key,
     required this.categoryName,
     required this.cart,
+    required this.favourites,
   });
 
   @override
@@ -42,7 +45,11 @@ class CategoryPage extends StatelessWidget {
                   childAspectRatio: 0.62,
                 ),
                 itemBuilder: (context, index) {
-                  return ProductCard(product: items[index], cart: cart);
+                  return ProductCard(
+                    product: items[index],
+                    cart: cart,
+                    favourites: favourites,
+                  );
                 },
               ),
       ),

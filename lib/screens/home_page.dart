@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../services/cart_service.dart';
+import '../services/favourites_service.dart';
 import '../widgets/cart_button.dart';
 
 import '../data/product_data.dart';
@@ -11,6 +12,7 @@ import '../widgets/banner_carousel.dart';
 import '../widgets/category_item.dart';
 import '../widgets/product_card.dart';
 import 'category_page.dart';
+import 'favourites_page.dart';
 
 class HomePage extends StatefulWidget {
   final SessionService service;
@@ -30,6 +32,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _cart = CartService();
+  final _favourites = FavouritesService();
   final searchController = TextEditingController();
   final searchFocus = FocusNode();
   String query = '';
@@ -76,6 +79,7 @@ class _HomePageState extends State<HomePage> {
       }
 
       _cart.clear();
+      _favourites.clear();
       widget.onLoggedOut();
     } catch (_) {
       if (!mounted) return;
@@ -93,6 +97,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void dispose() {
     _cart.dispose();
+    _favourites.dispose();
     searchController.dispose();
     searchFocus.dispose();
     super.dispose();
@@ -175,7 +180,7 @@ class _HomePageState extends State<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 8),
-          BannerCarousel(cart: _cart),
+          BannerCarousel(cart: _cart, favourites: _favourites),
 
           // categories
           sectionTitle('Shop by Category'),
@@ -185,7 +190,11 @@ class _HomePageState extends State<HomePage> {
             child: Row(
               children: allCategories
                   .map(
-                    (category) => CategoryItem(category: category, cart: _cart),
+                    (category) => CategoryItem(
+                      category: category,
+                      cart: _cart,
+                      favourites: _favourites,
+                    ),
                   )
                   .toList(),
             ),
@@ -199,8 +208,11 @@ class _HomePageState extends State<HomePage> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        CategoryPage(categoryName: 'All Products', cart: _cart),
+                    builder: (context) => CategoryPage(
+                      categoryName: 'All Products',
+                      cart: _cart,
+                      favourites: _favourites,
+                    ),
                   ),
                 );
               },
@@ -221,6 +233,7 @@ class _HomePageState extends State<HomePage> {
                     child: ProductCard(
                       product: popularProducts[index],
                       cart: _cart,
+                      favourites: _favourites,
                     ),
                   ),
                 );
@@ -255,7 +268,11 @@ class _HomePageState extends State<HomePage> {
         childAspectRatio: 0.62,
       ),
       itemBuilder: (context, index) {
-        return ProductCard(product: results[index], cart: _cart);
+        return ProductCard(
+          product: results[index],
+          cart: _cart,
+          favourites: _favourites,
+        );
       },
     );
   }
@@ -279,12 +296,15 @@ class _HomePageState extends State<HomePage> {
               child: const Icon(Icons.bolt, size: 18, color: AppColors.accent),
             ),
             const SizedBox(width: 8),
-            const Text(
-              'MyShop',
-              style: TextStyle(
-                color: AppColors.ink,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1,
+            const Flexible(
+              child: Text(
+                'MyShop',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: AppColors.ink,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1,
+                ),
               ),
             ),
           ],
@@ -293,6 +313,19 @@ class _HomePageState extends State<HomePage> {
           IconButton(
             icon: const Icon(Icons.search),
             onPressed: () => searchFocus.requestFocus(),
+          ),
+          IconButton(
+            tooltip: 'Favourites',
+            icon: const Icon(Icons.favorite_border),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      FavouritesPage(favourites: _favourites, cart: _cart),
+                ),
+              );
+            },
           ),
           CartButton(cart: _cart),
           IconButton(

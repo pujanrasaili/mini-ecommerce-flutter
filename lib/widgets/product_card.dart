@@ -1,33 +1,42 @@
 import 'package:flutter/material.dart';
 
 import '../services/cart_service.dart';
+import '../services/favourites_service.dart';
 
 import '../models/product.dart';
 import '../screens/product_details_page.dart';
 import '../theme/app_colors.dart';
 import 'product_image.dart';
+import 'favourite_button.dart';
 
 // reusable card, used on the home page and the category page
 class ProductCard extends StatefulWidget {
   final Product product;
 
   final CartService cart;
+  final FavouritesService favourites;
 
-  const ProductCard({super.key, required this.product, required this.cart});
+  const ProductCard({
+    super.key,
+    required this.product,
+    required this.cart,
+    required this.favourites,
+  });
 
   @override
   State<ProductCard> createState() => _ProductCardState();
 }
 
 class _ProductCardState extends State<ProductCard> {
-  bool isFavourite = false;
-
   void openDetails() {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) =>
-            ProductDetailsPage(product: widget.product, cart: widget.cart),
+        builder: (context) => ProductDetailsPage(
+          product: widget.product,
+          cart: widget.cart,
+          favourites: widget.favourites,
+        ),
       ),
     );
   }
@@ -88,22 +97,10 @@ class _ProductCardState extends State<ProductCard> {
                     Positioned(
                       top: 4,
                       right: 4,
-                      child: IconButton(
-                        style: IconButton.styleFrom(
-                          backgroundColor: Colors.black54,
-                          minimumSize: const Size(34, 34),
-                          padding: EdgeInsets.zero,
-                        ),
-                        iconSize: 20,
-                        color: isFavourite ? Colors.pinkAccent : Colors.white,
-                        icon: Icon(
-                          isFavourite ? Icons.favorite : Icons.favorite_border,
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            isFavourite = !isFavourite;
-                          });
-                        },
+                      child: FavouriteButton(
+                        product: product,
+                        favourites: widget.favourites,
+                        overlay: true,
                       ),
                     ),
                   ],
