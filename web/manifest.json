@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "MyShop: a Flutter shopping app with backend sign-in, product search, cart and favourites.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
